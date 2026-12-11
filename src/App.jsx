@@ -5,13 +5,13 @@ import "./App.css";
 function App() {
   const [joke, setJoke] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(false);
 
   const fetchJoke = async () => {
     if (loading) return;
 
     setLoading(true);
-    setError("");
+    setError(false);
     setJoke(null);
 
     try {
@@ -20,19 +20,23 @@ function App() {
       );
 
       if (!response.ok) {
-        throw new Error("Failed to fetch joke");
+        throw new Error("API request failed");
       }
 
       const data = await response.json();
 
-      if (!data.setup || !data.punchline) {
-        throw new Error("Invalid joke response");
+      if (
+        !data ||
+        typeof data.setup !== "string" ||
+        typeof data.punchline !== "string"
+      ) {
+        throw new Error("Invalid API response");
       }
 
       setJoke(data);
     } catch (err) {
-      console.error("Joke API Error:", err);
-      setError("Could not fetch a joke. Try again.");
+      console.error("Error fetching joke:", err);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -60,7 +64,7 @@ function App() {
             <p>Loading...</p>
           ) : error ? (
             <p className="error-message" role="alert">
-              {error}
+              Could not fetch a joke. Try again.
             </p>
           ) : joke ? (
             <div className="joke-content">

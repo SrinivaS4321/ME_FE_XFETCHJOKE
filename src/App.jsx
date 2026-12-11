@@ -67,7 +67,6 @@ function App() {
               <p>
                 <strong>Setup:</strong> {joke.setup}
               </p>
-
               <p>
                 <strong>Punchline:</strong> {joke.punchline}
               </p>

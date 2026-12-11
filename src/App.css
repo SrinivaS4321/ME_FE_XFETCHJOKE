@@ -1,0 +1,84 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.joke-card {
+  width: 100%;
+  max-width: 500px;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.joke-card h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #222222;
+}
+
+button {
+  background-color: #007bff;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #999999;
+  cursor: not-allowed;
+}
+
+.joke-section {
+  margin-top: 25px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  min-height: 60px;
+  text-align: left;
+}
+
+.joke-content p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  color: #333333;
+}
+
+.error-message {
+  color: #dc3545;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .joke-card {
+    padding: 20px;
+  }
+
+  .joke-card h1 {
+    font-size: 24px;
+  }
+}

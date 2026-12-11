@@ -8,6 +8,8 @@ function App() {
   const [error, setError] = useState("");
 
   const fetchJoke = async () => {
+    if (loading) return;
+
     setLoading(true);
     setError("");
     setJoke(null);
@@ -17,18 +19,21 @@ function App() {
         "https://official-joke-api.appspot.com/random_joke"
       );
 
-      if (response.status >= 400) {
+      if (!response.ok) {
         throw new Error("Failed to fetch joke");
       }
 
       const data = await response.json();
 
+      if (!data.setup || !data.punchline) {
+        throw new Error("Invalid joke response");
+      }
+
       setJoke(data);
-    }  catch (err) {
-  console.error("Joke API Error:", err);
-  setError("Could not fetch a joke. Try again.");
-}
-     finally {
+    } catch (err) {
+      console.error("Joke API Error:", err);
+      setError("Could not fetch a joke. Try again.");
+    } finally {
       setLoading(false);
     }
   };
@@ -62,6 +67,7 @@ function App() {
               <p>
                 <strong>Setup:</strong> {joke.setup}
               </p>
+
               <p>
                 <strong>Punchline:</strong> {joke.punchline}
               </p>

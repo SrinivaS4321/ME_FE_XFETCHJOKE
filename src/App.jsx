@@ -24,9 +24,11 @@ function App() {
       const data = await response.json();
 
       setJoke(data);
-    } catch (err) {
-      setError("Could not fetch a joke. Try again.");
-    } finally {
+    }  catch (err) {
+  console.error("Joke API Error:", err);
+  setError("Could not fetch a joke. Try again.");
+}
+     finally {
       setLoading(false);
     }
   };

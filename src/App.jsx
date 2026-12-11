@@ -17,16 +17,14 @@ function App() {
         "https://official-joke-api.appspot.com/random_joke"
       );
 
-      if (!response.ok) {
+      if (response.status >= 400) {
         throw new Error("Failed to fetch joke");
       }
 
       const data = await response.json();
 
       setJoke(data);
-      setError("");
     } catch (err) {
-      setJoke(null);
       setError("Could not fetch a joke. Try again.");
     } finally {
       setLoading(false);
@@ -62,7 +60,6 @@ function App() {
               <p>
                 <strong>Setup:</strong> {joke.setup}
               </p>
-
               <p>
                 <strong>Punchline:</strong> {joke.punchline}
               </p>
